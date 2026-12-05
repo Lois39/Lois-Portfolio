@@ -253,6 +253,7 @@ export const projects: Project[] = [
       'Swappable AI providers behind one interface, every response validated with Zod, plus prompt-injection screening',
     ],
     image: projectImage('postflow'),
+    url: 'https://postflow-teal.vercel.app/',
     featured: true,
   },
   {
@@ -334,6 +335,7 @@ export const projects: Project[] = [
       '66 unit and component tests, covering Luhn card checks, Nigerian phone and state validation and cart edge cases',
     ],
     image: projectImage('kora'),
+    repo: 'https://github.com/Lois39/kora-mobile',
   },
 
   /* ---------------- Client websites ---------------- */
