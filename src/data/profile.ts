@@ -10,7 +10,7 @@ export const profile = {
   discipline: 'Web & Mobile',
   location: 'Lagos, Nigeria',
   timezone: 'WAT (UTC+1)',
-  currentCompany: 'Optisoft',
+  currentCompany: 'Lagetronix',
   yearsExperience: '4+',
   email: 'okerekelois2@gmail.com',
   phone: '+234 912 083 8407',
@@ -115,31 +115,30 @@ export const experience = [
     company: 'Optisoft',
     type: 'Full-time',
     location: 'Lagos, NG',
-    period: 'Feb 2026 — Present',
+    period: 'Feb 2026 — Aug 2026',
     summary:
-      'Building scalable product features alongside designers and senior engineers, with a focus on reusable UI and engineering best practices.',
+      'Built scalable product features alongside UI/UX designers and senior engineers, with a focus on reusable UI and engineering best practices.',
     highlights: [
-      'Ship React and Next.js features in close collaboration with UI/UX designers',
-      'Take part in code reviews and frontend architecture decisions with senior engineers',
-      'Build reusable UI components to a shared engineering standard',
-      'Use AI coding agents to speed up scaffolding, refactors and documentation, with every change reviewed by hand',
+      'Collaborated with UI/UX designers to build scalable React and Next.js features',
+      'Worked with senior developers on code reviews and frontend architecture decisions',
+      'Built reusable UI components following engineering best practices from senior team members',
     ],
-    stack: ['React', 'Next.js', 'TypeScript', 'AI-assisted dev'],
+    stack: ['React', 'Next.js', 'TypeScript'],
   },
   {
     title: 'Frontend Engineer',
     company: 'Lagetronix',
     type: 'Contract',
     location: 'Lagos, NG',
-    period: 'Apr 2025 — Dec 2025',
+    period: 'Apr 2025 — Dec 2026',
     summary:
-      'Led a major framework migration and built the shared component foundation behind the product’s real-time dashboards.',
+      'Designed and delivered a data-heavy dashboard product, focusing on architecture, API integration and render performance.',
     highlights: [
-      'Led migration from React 16 to Next.js 13 App Router, cutting load time by 35%',
-      'Built a modular component library in Storybook, increasing delivery speed by 40%',
-      'Implemented real-time dashboards with WebSockets and React Query',
+      'Designed a modular dashboard architecture in React and TypeScript',
+      'Integrated REST and GraphQL APIs with optimised caching and error handling',
+      'Implemented data virtualisation with React Window, improving render speed by 60%',
     ],
-    stack: ['Next.js', 'Storybook', 'React Query', 'WebSockets'],
+    stack: ['React', 'TypeScript', 'GraphQL', 'React Window'],
   },
   {
     title: 'Frontend Developer',
@@ -148,26 +147,26 @@ export const experience = [
     location: 'Lagos, NG',
     period: 'Nov 2024 — Jan 2025',
     summary:
-      'Designed and delivered a data-heavy dashboard product, focusing on architecture, API integration and render performance.',
+      'Led a major framework migration and built the shared component foundation behind the product’s real-time dashboards.',
     highlights: [
-      'Designed a modular dashboard architecture in React and TypeScript',
-      'Integrated REST and GraphQL APIs with caching and structured error handling',
-      'Virtualised large data sets with React Window, improving render speed by 60%',
+      'Led migration from React 16 to Next.js 13 App Router, improving load time by 35%',
+      'Built a modular, reusable component library with Storybook, increasing dev speed by 40%',
+      'Implemented real-time dashboards using WebSockets and React Query',
     ],
-    stack: ['React', 'TypeScript', 'GraphQL', 'React Window'],
+    stack: ['Next.js', 'Storybook', 'React Query', 'WebSockets'],
   },
   {
     title: 'Frontend Developer',
     company: 'Pro-Ice Ltd',
     type: 'Part-time',
     location: 'Lagos, NG',
-    period: 'Apr 2024 — Jun 2025',
+    period: 'Apr 2024 — Present',
     summary:
       'Modernised a legacy codebase and raised the quality bar for performance and accessibility across the product.',
     highlights: [
-      'Rewrote legacy class components as functional components with hooks',
-      'Integrated GraphQL services through Apollo Client for faster, more stable data fetching',
-      'Raised the Lighthouse score from 74 to 95 through performance and accessibility work',
+      'Rewrote legacy class components as modern functional components with hooks',
+      'Integrated GraphQL services using Apollo Client for faster, more stable data fetching',
+      'Improved performance and accessibility, lifting the Lighthouse score from 74 to 95',
     ],
     stack: ['React', 'Apollo Client', 'GraphQL'],
   },
@@ -175,7 +174,7 @@ export const experience = [
 
 export const education = [
   {
-    title: 'Frontend Engineering Certificate',
+    title: 'Frontend Engineering Course Certificate',
     school: 'Coursera',
     period: '2021 — 2024',
     summary:

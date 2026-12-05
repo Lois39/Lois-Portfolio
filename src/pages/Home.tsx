@@ -5,10 +5,9 @@ import { CaseStudy } from '@/components/ProjectCard';
 import { StatusDot } from '@/components/StatusDot';
 import { AiWorkflow } from '@/components/AiWorkflow';
 import { HeroShowcase } from '@/components/HeroShowcase';
-import { experience, impact, principles, profile, projects } from '@/data/profile';
+import { impact, principles, profile, projects } from '@/data/profile';
 
 const featured = projects.filter((p) => p.featured).slice(0, 3);
-const current = experience[0];
 const workedWith = ['Optisoft', 'Lagetronix', 'LexJon Technologies', 'Pro-Ice', 'KoinSave', 'Saltech'];
 
 export default function Home() {
@@ -19,7 +18,7 @@ export default function Home() {
         <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card/60 py-1 pl-3 pr-3.5">
           <StatusDot />
           <span className="text-xs text-muted-foreground">
-            Frontend at <span className="text-foreground">{current.company}</span> · open to new
+            Frontend at <span className="text-foreground">{profile.currentCompany}</span> · open to new
             roles
           </span>
         </div>

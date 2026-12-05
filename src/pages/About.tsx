@@ -17,19 +17,19 @@ const journey = [
     body: 'Took on freelance projects and learned to scope, estimate and deliver for real users.',
   },
   {
-    year: '2023 — 25',
+    year: '2024',
     title: 'Production React & TypeScript',
-    body: 'Contract roles on dashboards and SaaS products: migrations, component libraries, real-time data and performance work.',
+    body: 'Joined Pro-Ice to modernise a legacy React codebase, then led a React 16 → Next.js 13 migration and a Storybook component library on contract at LexJon Technologies.',
   },
   {
     year: '2025',
-    title: 'AI in the workflow',
-    body: 'Made AI agents a daily tool for planning, scaffolding, testing and documentation, and built AI-powered products of my own, such as PostFlow and Lynn.',
+    title: 'Dashboards at scale, AI in the workflow',
+    body: 'Designed a modular, virtualised dashboard architecture at Lagetronix, and made AI agents a daily tool for planning, scaffolding, testing and documentation, building AI-powered products of my own such as PostFlow and Lynn.',
   },
   {
     year: '2026',
-    title: 'Web & mobile at Optisoft',
-    body: 'Building product features with a team of designers and senior engineers, and extending the same component thinking to React Native.',
+    title: 'Team engineering at Optisoft',
+    body: 'Built React and Next.js features with designers and senior engineers, sharpening my code review and architecture habits, and carried the same component thinking into React Native.',
   },
 ];
 
