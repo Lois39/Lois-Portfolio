@@ -2,96 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
-
+/*
+ * Design tokens
+ * Neutral, low-chroma dark surface. Violet is reserved for accents:
+ * links, focus rings, markers and small highlights. Never for large fills.
+ */
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 280 100% 95%;
+    --background: 240 6% 5%;
+    --foreground: 240 5% 92%;
 
-    --card: 240 10% 7%;
-    --card-foreground: 280 100% 95%;
+    --card: 240 5% 8%;
+    --card-foreground: 240 5% 92%;
 
-    --popover: 240 10% 7%;
-    --popover-foreground: 280 100% 95%;
+    --popover: 240 5% 8%;
+    --popover-foreground: 240 5% 92%;
 
-    --primary: 270 100% 60%;
-    --primary-foreground: 240 10% 3.9%;
-    --primary-glow: 270 100% 80%;
+    --primary: 263 72% 72%;
+    --primary-foreground: 240 6% 5%;
 
-    --secondary: 240 10% 15%;
-    --secondary-foreground: 280 100% 95%;
+    --secondary: 240 4% 12%;
+    --secondary-foreground: 240 5% 92%;
 
-    --muted: 240 10% 12%;
-    --muted-foreground: 280 30% 70%;
+    --muted: 240 4% 12%;
+    --muted-foreground: 240 4% 62%;
 
-    --accent: 270 100% 60%;
-    --accent-foreground: 240 10% 3.9%;
+    --accent: 240 4% 14%;
+    --accent-foreground: 240 5% 92%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 280 100% 95%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 270 50% 25%;
-    --input: 240 10% 15%;
-    --ring: 270 100% 60%;
+    --border: 240 4% 15%;
+    --input: 240 4% 17%;
+    --ring: 263 72% 72%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(270 100% 60%), hsl(280 100% 70%));
-    --gradient-glow: linear-gradient(135deg, hsl(270 100% 60% / 0.3), hsl(280 100% 70% / 0.1));
-    --gradient-card: linear-gradient(135deg, hsl(240 10% 7%), hsl(240 10% 10%));
-
-    --shadow-glow: 0 0 20px hsl(270 100% 60% / 0.5);
-    --shadow-glow-strong: 0 0 40px hsl(270 100% 60% / 0.7);
-    --shadow-card: 0 8px 32px hsl(240 10% 3.9% / 0.8);
-
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-glow: box-shadow 0.3s ease-in-out;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 280 100% 95%;
-    --card: 240 10% 7%;
-    --card-foreground: 280 100% 95%;
-    --popover: 240 10% 7%;
-    --popover-foreground: 280 100% 95%;
-    --primary: 270 100% 60%;
-    --primary-foreground: 240 10% 3.9%;
-    --secondary: 240 10% 15%;
-    --secondary-foreground: 280 100% 95%;
-    --muted: 240 10% 12%;
-    --muted-foreground: 280 30% 70%;
-    --accent: 270 100% 60%;
-    --accent-foreground: 240 10% 3.9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 280 100% 95%;
-    --border: 270 50% 25%;
-    --input: 240 10% 15%;
-    --ring: 270 100% 60%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 240 6% 5%;
+    --sidebar-foreground: 240 5% 92%;
+    --sidebar-primary: 263 72% 72%;
+    --sidebar-primary-foreground: 240 6% 5%;
+    --sidebar-accent: 240 4% 12%;
+    --sidebar-accent-foreground: 240 5% 92%;
+    --sidebar-border: 240 4% 15%;
+    --sidebar-ring: 263 72% 72%;
   }
 }
 
@@ -100,165 +55,109 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground font-mono;
-    background: linear-gradient(135deg, hsl(240 10% 3.9%), hsl(240 15% 6%));
-    min-height: 100vh;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 10px;
+    height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(240 10% 7%);
+    background: hsl(var(--background));
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(270 100% 60%);
-    border-radius: 4px;
+    background: hsl(var(--border));
+    border: 2px solid hsl(var(--background));
+    border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(270 100% 70%);
+    background: hsl(var(--muted-foreground) / 0.5);
   }
 }
 
 @layer components {
-  .glow-purple {
-    box-shadow: var(--shadow-glow);
+  /* One container for header, pages and footer, so the gutters always line up */
+  .container-page {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-6 lg:px-8;
   }
 
-  .glow-purple-strong {
-    box-shadow: var(--shadow-glow-strong);
+  /* Faint engineering-paper grid that fades out toward the bottom */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
   }
 
-  .glow-text {
-    text-shadow: 0 0 10px hsl(270 100% 60% / 0.8);
+  /* A single soft violet wash at the top of the viewport */
+  .bg-aura {
+    background: radial-gradient(
+      ellipse 60% 40% at 50% -10%,
+      hsl(var(--primary) / 0.12),
+      transparent 70%
+    );
   }
 
-  .glow-border {
-    border: 1px solid hsl(270 100% 60% / 0.5);
-    box-shadow: 0 0 10px hsl(270 100% 60% / 0.3);
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground;
   }
 
-  .bg-animated {
-    background: linear-gradient(-45deg, hsl(240 10% 3.9%), hsl(240 15% 6%), hsl(270 20% 8%), hsl(240 10% 3.9%));
-    background-size: 400% 400%;
-    animation: gradient-shift 15s ease infinite;
+  .surface {
+    @apply rounded-lg border border-border bg-card/60;
   }
 
-  .hover-glow {
-    transition: var(--transition-glow);
+  .link-underline {
+    @apply underline decoration-border underline-offset-4 transition-colors hover:decoration-primary;
   }
 
-  .hover-glow:hover {
-    box-shadow: var(--shadow-glow-strong);
-    transform: translateY(-2px);
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-colors
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+      focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50;
   }
 
-  .nav-item {
-    position: relative;
-    transition: var(--transition-smooth);
+  .btn-primary {
+    @apply btn bg-foreground text-background hover:bg-foreground/90;
   }
 
-  .nav-item::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 0;
-    height: 2px;
-    background: var(--gradient-primary);
-    transition: width 0.3s ease;
+  .btn-secondary {
+    @apply btn border border-border bg-transparent text-foreground hover:border-muted-foreground/40 hover:bg-secondary;
   }
 
-  .nav-item:hover::after,
-  .nav-item.active::after {
-    width: 100%;
-  }
-
-  .profile-glow {
-    border: 3px solid hsl(270 100% 60%);
-    box-shadow: 
-      0 0 20px hsl(270 100% 60% / 0.6),
-      inset 0 0 20px hsl(270 100% 60% / 0.2);
-  }
-
-  .card-glow {
-    background: var(--gradient-card);
-    border: 1px solid hsl(270 50% 25%);
-    box-shadow: var(--shadow-card);
-    backdrop-filter: blur(10px);
-  }
-
-  .btn-glow {
-    background: var(--gradient-primary);
-    border: none;
-    box-shadow: var(--shadow-glow);
-    transition: var(--transition-smooth);
-  }
-
-  .btn-glow:hover {
-    box-shadow: var(--shadow-glow-strong);
-    transform: translateY(-2px) scale(1.02);
-  }
-
-  .btn-outline-glow {
-    background: transparent;
-    border: 2px solid hsl(270 100% 60%);
-    color: hsl(270 100% 60%);
-    box-shadow: 0 0 10px hsl(270 100% 60% / 0.3);
-    transition: var(--transition-smooth);
-  }
-
-  .btn-outline-glow:hover {
-    background: hsl(270 100% 60% / 0.1);
-    box-shadow: var(--shadow-glow);
-    color: hsl(280 100% 95%);
+  .chip {
+    @apply inline-flex items-center rounded border border-border bg-secondary/40 px-2 py-0.5 font-mono text-[11px] text-muted-foreground;
   }
 }
 
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes glow-pulse {
-  0%, 100% { 
-    box-shadow: 0 0 20px hsl(270 100% 60% / 0.5);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  50% { 
-    box-shadow: 0 0 40px hsl(270 100% 60% / 0.8);
-  }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-10px) rotate(1deg); }
-  66% { transform: translateY(-5px) rotate(-1deg); }
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33%      { transform: translateY(-8px) rotate(1deg); }
-  66%      { transform: translateY(-4px) rotate(-1deg); }
-}
-
-.animate-float-slow {
-  animation: float-slow 8s ease-in-out infinite;
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 20s linear infinite;
-}
-
-.glow-drop-shadow {
-  filter: drop-shadow(0 0 6px hsl(var(--primary)));
 }
