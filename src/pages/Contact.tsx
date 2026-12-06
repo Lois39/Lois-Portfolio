@@ -109,7 +109,7 @@ export default function Contact() {
               required
               value={form.subject}
               onChange={handleChange}
-              placeholder="Frontend role at Acme"
+              placeholder="Job offer, new website, mobile app project…"
               className={fieldClass}
             />
           </label>
