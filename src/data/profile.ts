@@ -201,6 +201,8 @@ export interface Project {
   highlights?: string[];
   image?: string;
   url?: string;
+  /** Direct download of an installable Android build (APK). */
+  android?: string;
   /** Public source. Leave undefined until the repository is published. */
   repo?: string;
   /**
@@ -287,6 +289,7 @@ export const projects: Project[] = [
       'Hand-written service worker that never caches API or RSC payloads',
     ],
     image: projectImage('tuelly'),
+    url: 'https://tuelly.vercel.app/',
   },
   {
     slug: 'school-flow',
@@ -324,17 +327,21 @@ export const projects: Project[] = [
     slug: 'kora',
     kind: 'mobile',
     title: 'Kora',
-    tagline: 'Mobile storefront for African fashion and lifestyle',
+    tagline: 'Futuristic fashion and beauty storefront',
     year: '2026',
     summary:
-      'E-commerce app for a modern African fashion and lifestyle brand: curated catalogue with filters and search, variant-aware product pages, a persistent bag, a three-step checkout and order tracking, all priced in naira.',
+      'Shopping app for a futuristic fashion and beauty label: curated catalogue with filters and search, variant-aware product pages, a persistent bag, a three-step checkout with Pay in 4, and order tracking. Runs on iOS, Android and the web from one codebase.',
     stack: ['React Native', 'Expo', 'TypeScript', 'TanStack Query', 'Zustand', 'Reanimated'],
     highlights: [
       'Server data through TanStack Query over a typed mock API with simulated latency and failures; device data in versioned, persisted Zustand stores',
-      'Money stored as integer kobo, with cart, delivery and checkout rules written as pure functions',
-      '66 unit and component tests, covering Luhn card checks, Nigerian phone and state validation and cart edge cases',
+      'Money stored as integer cents, with cart, shipping and checkout rules written as pure functions',
+      'Native slide transitions on phones and Reanimated page transitions on the web, sharing one timing curve',
+      '70 unit and component tests, covering Luhn card checks, US phone and ZIP validation and cart edge cases',
     ],
     image: projectImage('kora'),
+    url: 'https://kora-mobile.expo.app',
+    // Always serves the APK attached to the newest release, so a new build needs no code change.
+    android: 'https://github.com/Lois39/kora-mobile/releases/latest/download/kora.apk',
     repo: 'https://github.com/Lois39/kora-mobile',
   },
 

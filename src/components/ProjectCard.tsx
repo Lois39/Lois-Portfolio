@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, Download, Github } from 'lucide-react';
 import type { Project } from '@/data/profile';
 
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
@@ -45,7 +45,7 @@ function ProjectLinks({ project }: { project: Project }) {
       </div>
     );
   }
-  const hasLinks = project.url || project.repo;
+  const hasLinks = project.url || project.android || project.repo;
   if (!hasLinks) {
     return <span className="font-mono text-xs text-muted-foreground/70">Source publishing soon</span>;
   }
@@ -56,9 +56,19 @@ function ProjectLinks({ project }: { project: Project }) {
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
+          className="btn-primary h-9 px-3.5"
+        >
+          Try it live <ArrowUpRight size={14} />
+        </a>
+      )}
+      {project.android && (
+        <a
+          href={project.android}
+          target="_blank"
+          rel="noopener noreferrer"
           className="btn-secondary h-9 px-3.5"
         >
-          Live <ArrowUpRight size={14} />
+          <Download size={14} /> Download for Android
         </a>
       )}
       {project.repo && (
@@ -68,7 +78,7 @@ function ProjectLinks({ project }: { project: Project }) {
           rel="noopener noreferrer"
           className="btn-secondary h-9 px-3.5"
         >
-          <Github size={14} /> Source
+          <Github size={14} /> View source
         </a>
       )}
     </div>
