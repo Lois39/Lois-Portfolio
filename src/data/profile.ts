@@ -415,6 +415,18 @@ export const projects: Project[] = [
 
   /* ---------------- Design concepts ---------------- */
   {
+    slug: 'sinomart',
+    kind: 'concept',
+    title: 'SinoMart Redesign',
+    tagline: 'Supermarket e-commerce redesign',
+    year: '2026',
+    summary:
+      'A redesign of a Lagos supermarket’s online store: department navigation, a live flash sale countdown, click-and-collect pickup at Lekki and Ota, and an admin panel behind the storefront.',
+    image: projectImage('sinomart'),
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    url: 'https://sinomart-redesign.vercel.app/',
+  },
+  {
     slug: 'crowns-estate',
     kind: 'concept',
     title: 'Crowns Estate',
